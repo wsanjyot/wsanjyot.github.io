@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- PAGE SETUP: encoding, screen size, tab title and fonts -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanjyotsingh Wasrikar | AI/ML developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* MINIMAL LIGHT THEME */
+:root{--ink:#111;--muted:#555;--line:#e5e5e5;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:860px;margin:auto;padding:0 22px}
+h1,h2,h3{line-height:1.2;margin:0 0 14px;font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,7vw,3.4rem)}h2{font-size:1.6rem}h3{font-size:1.1rem}
+a{color:var(--ink);text-underline-offset:4px}
+header{padding:56px 0 0}
+.hero,.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.hero{align-items:center}.grid{align-items:start}
+.btn{display:inline-block;margin:0 8px 8px 0;padding:10px 20px;border:1px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);text-decoration:none;font:600 1rem "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.btn:first-child,.form .btn{background:var(--ink);color:#fff}
+canvas{width:100%;height:240px;border:1px solid var(--line);border-radius:12px;cursor:crosshair}
+section{padding-top:72px}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px}
+summary{cursor:pointer;font-weight:600}
+.tags span{display:inline-block;margin:0 6px 8px 0;padding:3px 12px;border-radius:6px;background:#f4f4f4;color:var(--muted);font-size:.9rem}
+.links a{margin-right:14px}
+.form{display:grid;gap:14px}.form label{display:grid;gap:6px;font-weight:600}
+.form input,.form textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #ccc;border-radius:8px;padding:11px}
+.form .btn{justify-self:start;margin:0}
+footer{margin-top:72px;padding:48px 0;border-top:1px solid var(--line)}
+footer a:not(.btn),header p a:not(.btn){margin-right:14px}
+.reveal{opacity:0;transform:translateY(20px)}
+.reveal.show{opacity:1;transform:none;transition:opacity .5s,transform .5s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* CARDS: slide in from the right while scrolling */
+body{overflow-x:clip}
+.card.reveal{transform:translateX(80px)}
+.card.reveal.show{transform:none;transition:opacity .7s ease,transform .7s ease}
+</style>
+</head>
+<body>
+<!-- HEADER: navigation and introduction -->
+
+<header id="top"><div class="wrap">
+<div class="hero"><div><h1>Sanjyotsingh Wasrikar</h1>
+<p>Hi! I’m a computer science graduate and data science intern. I like working with messy data and building models people can actually try.</p>
+<p><a class="btn" href="#projects">See my work</a><a class="btn" href="#hire">Hire me</a><a class="btn" href="mailto:wasrikarsnajyotsingh@gmail.com">Email me</a></p><p><a href="https://github.com/wsanjyot">GitHub</a> <a href="https://linkedin.com/in/sanjyotsinghwasrikar">LinkedIn</a> <a href="https://medium.com/@wasrikarsanjyotsingh">Medium</a></p></div>
+<!-- CHART: interactive prediction line -->
+<div><canvas id="c" aria-label="Interactive line of best fit"></canvas><p>Tap the chart to add data and watch the prediction line update.</p></div></div></div></header>
+<main class="wrap">
+<!-- PROJECTS: replace the placeholder text in each card -->
+<!-- ABOUT ME -->
+<section id="about"><h2>About me</h2><div class="card">
+<p>I’m a 2026 B.Tech CSE graduate and a Data Science Intern at Innomatics Research Labs since July 2026. I enjoy taking a problem from raw data to a working app.</p>
+<p>So far I’ve built price and churn prediction models, trained a neural network and made Power BI dashboards. Cleaning the data usually teaches me the most.</p>
+<p>Right now I’m learning about LLMs and RAG.</p>
+</div></section>
+<!-- EXPERIENCE: add your real internship tasks to the first card -->
+<section id="experience"><h2>Experience</h2>
+<div class="card"><h3>Data Science Intern</h3><p><b>Innomatics Research Labs</b><br>July 2026 to present</p>
+<p>Learning how data science is done in a working team.</p></div>
+<div class="card" style="margin-top:18px"><h3>Applied ML project experience</h3><ul>
+<li>Engineered data-cleaning workflows, including for 187,531 raw property listings.</li>
+<li>Trained and benchmarked regression, classification and neural network models.</li>
+<li>Deployed ML inference apps with Streamlit.</li>
+<li>Orchestrated a reproducible MLOps pipeline with DVC, CI/CD quality gates and drift detection.</li>
+<li>Delivered business insights through web scraping, Power BI dashboards and advanced SQL.</li>
+</ul></div></section>
+<section id="projects"><h2>Things I’ve built</h2><div class="grid">
+<!-- PROJECT 1: Indian Home Price Estimator -->
+<article class="card" id="p1"><h3>Indian Home Price Estimator</h3><p>Estimate a home’s listing price from messy property data.</p><p class="tags"><span>Python</span><span>LightGBM</span><span>Streamlit</span></p><details><summary>Read the case study</summary><p><b>Solution:</b> Cleaned 187,531 raw listings, removed duplicates and leakage, then tuned a LightGBM model and deployed it.</p><p><b>Result:</b> Test R² 0.87, MAE ₹20.6 lakh (on filtered, plausible listings). Validation MAE 62% below baseline.</p><p><b>Learning:</b> Removing duplicates and leaking columns is essential for honest scores.</p></details><p class="links"><a href="https://wsanjyot-lightgbm-home-price-estimator.streamlit.app/">Live demo</a> <a href="https://github.com/wsanjyot/lightgbm-home-price-estimator">Code</a></p></article>
+<!-- PROJECT 2: Telco Customer Churn MLOps -->
+<article class="card" id="p2"><h3>Telco Customer Churn MLOps</h3><p>Find customers likely to cancel so a retention team can act first.</p><p class="tags"><span>Python</span><span>DVC</span><span>MLflow</span><span>Optuna</span><span>Docker</span></p><details><summary>Read the case study</summary><p><b>Solution:</b> Built a versioned pipeline comparing six models, with tests, CI/CD, Docker and drift monitoring.</p><p><b>Result:</b> Test recall 0.794, F1 0.630, ROC-AUC 0.843 with Random Forest.</p><p><b>Learning:</b> Accuracy misleads on imbalanced data, so model choice used F1.</p></details><p class="links"><a href="https://sanjyot-tel-customer-churn.streamlit.app/">Live demo</a> <a href="https://github.com/wsanjyot/tel_customer_churn">Code</a></p></article>
+<!-- PROJECT 3: Hyderabad Real Estate Analysis -->
+<article class="card" id="p3"><h3>Hyderabad Real Estate Analysis</h3><p>Which localities cost most, and what drives price?</p><p class="tags"><span>Python</span><span>Power BI</span><span>MySQL</span></p><details><summary>Read the case study</summary><p><b>Solution:</b> Scraped about 4,000 listings, cleaned them, built a 4-page Power BI dashboard and a MySQL case study.</p><p><b>Result:</b> Analysed 2,523 projects in 228 localities. Median price per sq.ft: ₹6,000 ongoing, ₹4,300 completed (not like-for-like).</p><p><b>Learning:</b> Medians and minimum sample sizes stop a few luxury listings skewing rankings.</p></details><p class="links"><a href="https://github.com/wsanjyot/hyderabad-real-estate-analysis">Code</a></p></article>
+<!-- PROJECT 4: Employee Attrition Prediction -->
+<article class="card" id="p4"><h3>Employee Attrition Prediction</h3><p>Estimate which employees are likely to leave.</p><p class="tags"><span>TensorFlow</span><span>scikit-learn</span><span>Streamlit</span></p><details><summary>Read the case study</summary><p><b>Solution:</b> Trained a neural network on about 59,600 records and served it through a Streamlit app.</p><p><b>Result:</b> Test accuracy 75.18%, recall 75.23%, F1 74.24%.</p><p><b>Learning:</b> Dropout helped slightly; bigger networks did not.</p></details><p class="links"><a href="https://github.com/wsanjyot/ANN-model_EmployeeAttrition">Code</a></p></article>
+<!-- PROJECT 5: DataNexus AI -->
+<article class="card" id="p5"><h3>DataNexus AI</h3><p>Let teams query data in plain language with controlled access.</p><p class="tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Llama 3.3</span></p><details><summary>Read the case study</summary><p><b>Solution:</b> A role-based platform that turns natural language into SQL, with audit logs, scheduled queries and exports.</p><p><b>Result:</b> Admin, Analyst and Viewer roles, plus XLSX and JSON export.</p><p><b>Learning:</b> Combines a full-stack app with an LLM.</p></details><p class="links"></p></article>
+<!-- PROJECT 6: HR Data Preprocessing -->
+<article class="card" id="p6"><h3>HR Data Preprocessing</h3><p>Prepare mixed HR data for modelling without leakage.</p><p class="tags"><span>pandas</span><span>scikit-learn</span></p><details><summary>Read the case study</summary><p><b>Solution:</b> Used ColumnTransformer to scale and encode features, fitted on training data only.</p><p><b>Result:</b> 1,470 rows turned into 51 model-ready features.</p><p><b>Learning:</b> When to use fit_transform and when to use transform.</p></details><p class="links"></p></article>
+</div></section>
+<!-- SKILLS: remove any you do not know yet -->
+<!-- SKILLS: logos load from the internet; hover to see each name -->
+<section id="skills"><h2>Tools I use</h2>
+<h3>Languages</h3><p class="tags"><span>Python</span><span>SQL</span><span>JavaScript</span></p>
+<h3>Machine learning and deep learning</h3><p class="tags"><span>scikit-learn</span><span>LightGBM</span><span>TensorFlow</span><span>PyTorch</span><span>Feature engineering</span><span>Hyperparameter tuning</span><span>Model evaluation</span></p>
+<h3>Data analysis</h3><p class="tags"><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Power BI</span><span>DAX</span><span>Excel</span><span>EDA</span><span>Web scraping</span></p>
+<h3>Databases</h3><p class="tags"><span>PostgreSQL</span><span>MySQL</span></p>
+<h3>MLOps and deployment</h3><p class="tags"><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>DVC</span><span>MLflow</span><span>Optuna</span><span>pytest</span><span>Streamlit</span></p>
+<h3>Web development</h3><p class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>REST APIs</span><span>Tailwind CSS</span></p>
+<h3>Generative AI (learning)</h3><p class="tags"><span>LLMs</span><span>RAG</span><span>Prompt engineering</span><span>LangChain</span></p>
+<h3>Platforms</h3><p class="tags"><span>Kaggle</span><span>Jupyter</span><span>Google Colab</span></p>
+</section>
+<!-- EDUCATION -->
+<section><h2>Education</h2><div class="card"><h3>B.Tech, Computer Science and Engineering</h3><p>Shri Guru Gobind Singhji Institute of Engineering and Technology, 2026</p></div></section>
+<!-- HIRE ME: availability and target roles -->
+<section id="hire"><h2>Hire me</h2><div class="card"><h3>Ready for my next role</h3>
+<p>If you’re hiring a fresher who likes to learn by building, I’d love to talk.</p>
+<p class="tags"><span>AI/ML Developer</span><span>Data Scientist</span><span>Data Analyst</span><span>SQL Developer</span><span>GenAI (entry level)</span></p>
+<p><a href="mailto:wasrikarsnajyotsingh@gmail.com">Email me about a role</a></p></div></section>
+<!-- CONTACT FORM: replace YOUR_FORM_ID with your Formspree form ID -->
+<section id="message"><h2>Contact me</h2>
+<form class="card form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<label>Name<input name="name" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<button class="btn" type="submit">Send</button>
+</form></section>
+</main>
+<!-- CONTACT: check your email address and links -->
+<footer id="contact"><div class="wrap"><h2>Let’s work together</h2><p>Open to full-time roles and client projects in prediction modelling, data analysis and SQL.</p>
+<p><a class="btn" href="mailto:wasrikarsnajyotsingh@gmail.com">Email me</a></p><p><a href="https://github.com/wsanjyot">GitHub</a> <a href="https://linkedin.com/in/sanjyotsinghwasrikar">LinkedIn</a> <a href="https://medium.com/@wasrikarsanjyotsingh">Medium</a> <a href="https://x.com/suckathtml">X</a></p></div></footer>
+
+<script>
+/* CHART: stores points and draws the line of best fit */
+const c=document.getElementById('c'),x=c.getContext('2d');
+let p=[[.08,.8],[.2,.68],[.32,.7],[.45,.52],[.6,.45],[.72,.3],[.88,.22]];
+function draw(){
+  const w=c.width=c.clientWidth,h=c.height=c.clientHeight,s=getComputedStyle(document.documentElement);
+  const n=p.length,mx=p.reduce((a,q)=>a+q[0],0)/n,my=p.reduce((a,q)=>a+q[1],0)/n;
+  const m=p.reduce((a,q)=>a+(q[0]-mx)*(q[1]-my),0)/(p.reduce((a,q)=>a+(q[0]-mx)**2,0)||1);
+  x.strokeStyle='#111';x.lineWidth=3;x.beginPath();
+  x.moveTo(0,(my-m*mx)*h);x.lineTo(w,(my+m*(1-mx))*h);x.stroke();
+  x.fillStyle='#777';
+  p.forEach(q=>{x.beginPath();x.arc(q[0]*w,q[1]*h,6,0,7);x.fill()});
+}
+c.onclick=e=>{const r=c.getBoundingClientRect();p.push([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);draw()};
+onresize=draw;draw();
+
+
+/* SCROLL REVEAL: skipped if the visitor prefers reduced motion */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');else if(e.boundingClientRect.top>0)e.target.classList.remove('show')}),{rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('section h2,section h3:not(.card h3),.card,.tags:not(.card .tags)').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+}
+
+</script>
+</body>
+</html>
